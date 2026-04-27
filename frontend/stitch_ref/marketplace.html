@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chef Roster | Epicurean Reserve</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;family=Manrope:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ece0da",
+                        "surface": "#131410",
+                        "tertiary": "#cfc4be",
+                        "secondary-container": "#604403",
+                        "primary-fixed": "#e2e2e8",
+                        "outline": "#909095",
+                        "on-surface": "#e5e2db",
+                        "inverse-primary": "#5d5e63",
+                        "on-primary": "#2f3035",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#1a1c20",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "surface-variant": "#353530",
+                        "surface-container-low": "#1c1c18",
+                        "primary-fixed-dim": "#c6c6cc",
+                        "on-tertiary-fixed": "#201a17",
+                        "primary": "#c6c6cc",
+                        "surface-container-highest": "#353530",
+                        "secondary": "#e9c176",
+                        "secondary-fixed-dim": "#e9c176",
+                        "on-primary-container": "#797a7f",
+                        "outline-variant": "#45474b",
+                        "tertiary-fixed-dim": "#cfc4be",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#0a0c10",
+                        "on-secondary-fixed": "#261900",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#c6c6cb",
+                        "on-tertiary-fixed-variant": "#4d4541",
+                        "tertiary-container": "#100b08",
+                        "surface-bright": "#3a3935",
+                        "on-tertiary": "#362f2b",
+                        "surface-dim": "#131410",
+                        "surface-tint": "#c6c6cc",
+                        "background": "#131410",
+                        "inverse-on-surface": "#31312c",
+                        "on-error": "#690005",
+                        "on-tertiary-container": "#817873",
+                        "on-secondary-container": "#dab36a",
+                        "surface-container-lowest": "#0e0e0b",
+                        "on-primary-fixed-variant": "#45474b",
+                        "on-background": "#e5e2db",
+                        "inverse-surface": "#e5e2db",
+                        "surface-container": "#20201c",
+                        "on-secondary": "#412d00",
+                        "surface-container-high": "#2a2a26",
+                        "secondary-fixed": "#ffdea5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "gutter": "32px",
+                        "base": "8px",
+                        "margin-desktop": "80px",
+                        "container-max": "1280px",
+                        "margin-mobile": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Manrope"],
+                        "headline-lg": ["Noto Serif"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "headline-xl": ["Noto Serif"],
+                        "headline-md": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.2em", "fontWeight": "700"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.7", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                        "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .chef-card:hover .chef-image {
+            transform: scale(1.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #131410;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #604403;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary/30 selection:text-secondary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b border-neutral-800/40 bg-neutral-950/80 backdrop-blur-xl shadow-2xl shadow-black/50">
+<nav class="flex justify-between items-center px-12 h-24 max-w-[1920px] mx-auto">
+<div class="text-2xl font-serif tracking-[0.2em] text-amber-500 dark:text-amber-500">
+                Epicurean Reserve
+            </div>
+<div class="hidden md:flex gap-12 font-serif tracking-wide text-sm uppercase items-center">
+<a class="text-neutral-400 hover:text-neutral-200 transition-colors duration-500 ease-in-out cursor-pointer" href="#">The Experience</a>
+<a class="text-amber-400 border-b border-amber-400/50 pb-1 ease-in-out cursor-pointer" href="#">Chef Roster</a>
+<a class="text-neutral-400 hover:text-neutral-200 transition-colors duration-500 ease-in-out cursor-pointer" href="#">Private Cellar</a>
+<a class="text-neutral-400 hover:text-neutral-200 transition-colors duration-500 ease-in-out cursor-pointer" href="#">Concierge</a>
+</div>
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="material-symbols-outlined text-neutral-400 group-hover:text-amber-500 transition-colors cursor-pointer">search</span>
+</div>
+<button class="bg-transparent border border-amber-500 text-amber-500 px-8 py-2 font-serif text-sm uppercase tracking-widest hover:bg-amber-500 hover:text-neutral-950 transition-all duration-300">
+                    Inquire
+                </button>
+</div>
+</nav>
+</header>
+<main class="pt-32 pb-section-gap px-margin-desktop max-w-[1920px] mx-auto flex gap-gutter">
+<!-- Filter Sidebar -->
+<aside class="w-72 flex-shrink-0 hidden lg:block sticky top-32 h-[calc(100vh-160px)] overflow-y-auto custom-scrollbar pr-4">
+<div class="mb-12">
+<h2 class="font-headline-md text-surface-tint mb-8">Refine Search</h2>
+<!-- Cuisine Filter -->
+<div class="mb-10">
+<h3 class="font-label-caps text-on-surface-variant mb-4 uppercase">Cuisine Archetype</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox bg-transparent border-neutral-700 text-secondary focus:ring-0 focus:ring-offset-0 rounded-sm" type="checkbox"/>
+<span class="font-body-md text-neutral-400 group-hover:text-secondary transition-colors">Nordic Minimalist</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="form-checkbox bg-transparent border-neutral-700 text-secondary focus:ring-0 focus:ring-offset-0 rounded-sm" type="checkbox"/>
+<span class="font-body-md text-neutral-400 group-hover:text-secondary transition-colors">Edo-Style Kaiseki</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox bg-transparent border-neutral-700 text-secondary focus:ring-0 focus:ring-offset-0 rounded-sm" type="checkbox"/>
+<span class="font-body-md text-neutral-400 group-hover:text-secondary transition-colors">Modern Gastronomy</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="form-checkbox bg-transparent border-neutral-700 text-secondary focus:ring-0 focus:ring-offset-0 rounded-sm" type="checkbox"/>
+<span class="font-body-md text-neutral-400 group-hover:text-secondary transition-colors">Artisanal Mediterranean</span>
+</label>
+</div>
+</div>
+<!-- Price Filter -->
+<div class="mb-10">
+<h3 class="font-label-caps text-on-surface-variant mb-4 uppercase">Investment Level</h3>
+<div class="grid grid-cols-2 gap-2">
+<button class="border border-neutral-800 py-2 font-label-caps text-[10px] hover:border-secondary hover:text-secondary transition-all">RESERVE</button>
+<button class="border border-secondary text-secondary py-2 font-label-caps text-[10px]">PREMIUM</button>
+<button class="border border-neutral-800 py-2 font-label-caps text-[10px] hover:border-secondary hover:text-secondary transition-all">ELITE</button>
+<button class="border border-neutral-800 py-2 font-label-caps text-[10px] hover:border-secondary hover:text-secondary transition-all">GRAND CRU</button>
+</div>
+</div>
+<!-- Rating Filter -->
+<div class="mb-10">
+<h3 class="font-label-caps text-on-surface-variant mb-4 uppercase">Critique Minimum</h3>
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs text-neutral-500 font-label-caps ml-2">Master Tier</span>
+</div>
+<div class="flex items-center gap-2 text-secondary/60">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="text-xs text-neutral-500 font-label-caps ml-2">Excellence</span>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Listing Grid -->
+<section class="flex-grow">
+<div class="flex justify-between items-end mb-12 border-b border-neutral-800/30 pb-8">
+<div>
+<h1 class="font-headline-xl text-primary leading-tight">The Chef Roster</h1>
+<p class="font-body-lg text-neutral-500 max-w-lg mt-4 italic">Curating the world's most disciplined culinary minds for your private engagement.</p>
+</div>
+<div class="flex items-center gap-4 font-label-caps text-on-surface-variant">
+<span>SORT BY:</span>
+<select class="bg-transparent border-none focus:ring-0 cursor-pointer text-secondary">
+<option>Curated Selection</option>
+<option>Michelin Recognition</option>
+<option>Availability</option>
+</select>
+</div>
+</div>
+<!-- Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-16">
+<!-- Chef Card 1 -->
+<article class="chef-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<img class="chef-image w-full h-full object-cover transition-transform duration-1000 ease-out" data-alt="portrait of a professional chef in a dark modern kitchen wearing a black apron looking intense and focused" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU5eznFKg80JBqhtMGRfp4AHFBsG6IsWJhpZ_vDzZ37S159zLGwIpqXR8KwnkWvcFCwvEsI2m8KVnqTn_WNcN1eKOeZ0JWgnKmZBL9geixgChM_V7wQY7Sm4XMlsSyaSytpa_A3JGAQPNP6jbm55AM9TvDAuGwPosF0QsZRq6rnWe0aP4hD5ycBTixnDFvMOcCpVsXiDcZ7Axy1WUnt30R4z0TPHuKvgswdB8YK9lNgfTzfZlq5IHi-SkP-ZwPoUNa2uug8hvT2bc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="absolute bottom-6 left-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+<span class="font-label-caps text-secondary text-[10px] bg-neutral-900/80 px-3 py-1 backdrop-blur-md">AVAILABLE FOR PRIVATE SOIRÉE</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-primary">Julian Vane</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-xs">4.9</span>
+</div>
+</div>
+<p class="font-label-caps text-on-tertiary-container text-[10px]">EDO KAISEKI • FERMENTATION ARTS</p>
+<div class="flex justify-between items-center pt-4">
+<p class="font-body-md text-on-surface-variant">From $2,400 <span class="text-[10px] text-neutral-600">/ SESSION</span></p>
+<button class="group-hover:text-secondary transition-colors font-label-caps text-xs flex items-center gap-2">
+                                VIEW PROFILE
+                                <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Chef Card 2 -->
+<article class="chef-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<img class="chef-image w-full h-full object-cover transition-transform duration-1000 ease-out" data-alt="a chef meticulously plating a high-end dish with tweezers in a dimly lit artisanal kitchen environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA-Ka0fXmuxmBKe1tCIO777W2QjQdX_HusrpGSRLtR_7jLM6H_D57si0nN2AHMWOHsam67JkUkC_K3du5ThCHJx3SMEmNWkR2woIqLBW90WMma3iHCgcDSk5nFirVqOkfUdSVYNfFbIQdu86EtZU8xCnAXVSuWcTGuAKg35j4rFBZcWOH1cQU8oHZqAjCgye7qlH9qUOOMdC_n_f0ZVsJf6B0nCCjXTAyUJb6SaLLMbnZ87rHT_X0Anlp8sMJ2HiSfHauz7-FVYeM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="absolute bottom-6 left-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+<span class="font-label-caps text-secondary text-[10px] bg-neutral-900/80 px-3 py-1 backdrop-blur-md">3 MICHELIN STAR BACKGROUND</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-primary">Elena Rosso</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-xs">5.0</span>
+</div>
+</div>
+<p class="font-label-caps text-on-tertiary-container text-[10px]">MOLECULAR ITALIAN • AVANT-GARDE</p>
+<div class="flex justify-between items-center pt-4">
+<p class="font-body-md text-on-surface-variant">From $3,100 <span class="text-[10px] text-neutral-600">/ SESSION</span></p>
+<button class="group-hover:text-secondary transition-colors font-label-caps text-xs flex items-center gap-2">
+                                VIEW PROFILE
+                                <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Chef Card 3 -->
+<article class="chef-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<img class="chef-image w-full h-full object-cover transition-transform duration-1000 ease-out" data-alt="close-up of a chef with tattoos preparing dough with flour in the air dramatic chiaroscuro lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPbU3CfQu4OE802OIvsBNqR9BZ6d12jIpA8R7M5q2LjnKMxppGw009zajB_jvE9_bQPL8NjrDeZ28NkNq3g7bsTmPV5xEa7a1dlINkZz3rQiF5gqvRdZeERGjtZRfIiz5lMg1grnVEHnUJb58H-SFpw86hoSCjwu0lPj8Azyu5hdAdgfFBLCrgeNB8q1hKXox0Y83OJafI6WJMurnqfsMxjF5uNfmsBHiiXL0hJ3y0_32EIuKCcrpk3SN4yI0R21MTUFsrtqAgVDE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="absolute bottom-6 left-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+<span class="font-label-caps text-secondary text-[10px] bg-neutral-900/80 px-3 py-1 backdrop-blur-md">FORAGING SPECIALIST</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-primary">Marcus Thorne</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-xs">4.8</span>
+</div>
+</div>
+<p class="font-label-caps text-on-tertiary-container text-[10px]">NEW NORDIC • PRIMITIVE FIRE</p>
+<div class="flex justify-between items-center pt-4">
+<p class="font-body-md text-on-surface-variant">From $1,900 <span class="text-[10px] text-neutral-600">/ SESSION</span></p>
+<button class="group-hover:text-secondary transition-colors font-label-caps text-xs flex items-center gap-2">
+                                VIEW PROFILE
+                                <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Chef Card 4 -->
+<article class="chef-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<img class="chef-image w-full h-full object-cover transition-transform duration-1000 ease-out" data-alt="female chef in white uniform standing in front of a wine cellar with golden warm ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJrm3lXjChDQDKwn4K37R8eAyRF1pSPHeHQsAVkXbPmofz-rXtO7NqjtEGdE52vKrB4gNN5UozD_zBxw53YLYOnWUEbSFZCvej8cDoUco4BvG2LrqQ39BKQpweSFtA02J59hqGp5GRYxeXsoT_i00A6m_tumuRwJ8E1bCTuvh-3G5S6Yn9OgileSrpl2i4C7rZG7_rRNYiFr5upGTrQi3h1nh1lAVT2FQGz9F2mVBc9nHC9ZQp83mPPpiL8EAcV2GSYbzOnDjdnck"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="absolute bottom-6 left-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+<span class="font-label-caps text-secondary text-[10px] bg-neutral-900/80 px-3 py-1 backdrop-blur-md">CERTIFIED SOMMELIER PAIRING</span>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-primary">Sienna Lee</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-xs">4.9</span>
+</div>
+</div>
+<p class="font-label-caps text-on-tertiary-container text-[10px]">CONTEMPORARY FRENCH • PASTRY ARCHITECTURE</p>
+<div class="flex justify-between items-center pt-4">
+<p class="font-body-md text-on-surface-variant">From $2,200 <span class="text-[10px] text-neutral-600">/ SESSION</span></p>
+<button class="group-hover:text-secondary transition-colors font-label-caps text-xs flex items-center gap-2">
+                                VIEW PROFILE
+                                <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Chef Card 5 -->
+<article class="chef-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<img class="chef-image w-full h-full object-cover transition-transform duration-1000 ease-out" data-alt="Close up of a chef adding garnish to a dish with extreme precision in a high-end luxury kitchen setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDohXLfBctMfuNBqiMrJvP-dlm9BatEYIU-Dh2LBVLTbxrRL01tcHotaRxfbnVzMN6WljnPLawQts1AWggrunh-1QYDZvcABp_Y79j9OZbs8yoLlKccPNc4r7hkd2vGq_asvbYM-P8gLHgYudfCGKK7K4LcCpf3OpbsaSYg87Rml6KIacQJET-JhrxT6qna4RledmuvYm04zKSpkMLwre7oVdsTML4u_WHjclqtcw6EOdacvqBrQ4YyHt2QbaDB3q7nH8ciaGxoWXo"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-primary">Henri Dubois</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-xs">5.0</span>
+</div>
+</div>
+<p class="font-label-caps text-on-tertiary-container text-[10px]">CLASSICAL FRENCH • SAUCIER MASTER</p>
+<div class="flex justify-between items-center pt-4">
+<p class="font-body-md text-on-surface-variant">From $4,500 <span class="text-[10px] text-neutral-600">/ SESSION</span></p>
+<button class="group-hover:text-secondary transition-colors font-label-caps text-xs flex items-center gap-2">
+                                VIEW PROFILE
+                                <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Chef Card 6 -->
+<article class="chef-card group cursor-pointer">
+<div class="relative aspect-[3/4] overflow-hidden mb-6 bg-surface-container">
+<img class="chef-image w-full h-full object-cover transition-transform duration-1000 ease-out" data-alt="Chef in an outdoor rustic kitchen cooking over an open fire at dusk soft amber light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtTuteJVziXrgjOqafGSSexfeTXxPRE4auPl9aY8X6g3ubG7Fo4e1gF2Am7j4xaYnm980IVIS4JdmMysHiDhUSlkpvaq4hLSVGEkqB1vwCfJ4s4zkgemXeISn2oeAYn1RcLeq7W8RHUX2T-1ku-0ItWN2s3QpfdkX1WkGZAwJ9d6wPcax-VfrHNep1JcUeE2QAYVQplLWCmyhypDcCrSoxeAb87D3IIcjq_H9SIMktt-g3JGGd-02Wy2N6sc6tpunnofooyScdCIM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-primary">Akira Sato</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-caps text-xs">4.9</span>
+</div>
+</div>
+<p class="font-label-caps text-on-tertiary-container text-[10px]">WAGYU SPECIALIST • JAPANESE GRILL</p>
+<div class="flex justify-between items-center pt-4">
+<p class="font-body-md text-on-surface-variant">From $2,800 <span class="text-[10px] text-neutral-600">/ SESSION</span></p>
+<button class="group-hover:text-secondary transition-colors font-label-caps text-xs flex items-center gap-2">
+                                VIEW PROFILE
+                                <span class="material-symbols-outlined text-sm">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-neutral-800/50 bg-neutral-950">
+<div class="flex flex-col items-center justify-center py-20 gap-8">
+<div class="text-amber-500 font-serif italic text-2xl tracking-widest">
+                Epicurean Reserve
+            </div>
+<div class="flex gap-12 font-serif text-xs tracking-widest uppercase">
+<a class="text-neutral-600 hover:text-amber-400 transition-colors duration-500" href="#">Terms of Service</a>
+<a class="text-neutral-600 hover:text-amber-400 transition-colors duration-500" href="#">Privacy Policy</a>
+<a class="text-neutral-600 hover:text-amber-400 transition-colors duration-500" href="#">Global Concierge</a>
+<a class="text-neutral-600 hover:text-amber-400 transition-colors duration-500" href="#">Press Inquiries</a>
+</div>
+<div class="font-serif text-xs tracking-widest uppercase text-neutral-700">
+                © 2024 Epicurean Reserve. Artisanal Mastery &amp; Architectural Precision.
+            </div>
+</div>
+</footer>
+</body></html>

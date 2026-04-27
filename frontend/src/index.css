@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-0: #00202e;
+    --brand-1: #003f5c;
+    --brand-2: #2c4875;
+    --brand-3: #8a508f;
+    --brand-4: #bc5090;
+    --brand-5: #ff6361;
+    --brand-6: #ff8531;
+    --brand-7: #ffa600;
+    --brand-8: #ffd380;
+
+    --brand-bg: var(--brand-0);
+    --brand-surface: var(--brand-1);
+    --brand-primary: var(--brand-4);
+    --brand-accent: var(--brand-7);
+    --brand-text: var(--brand-8);
+
+    /* Dark luxury background (avoid full-spectrum rainbow on the canvas) */
+    --brand-bg-gradient: linear-gradient(
+      135deg,
+      var(--brand-0) 0%,
+      var(--brand-1) 55%,
+      var(--brand-2) 100%
+    );
+
+    /* Fonts */
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-serif: 'Cormorant Garamond', serif;
+
+    /* Accent gradient reserved for CTAs only */
+    --brand-gradient: linear-gradient(
+      90deg,
+      var(--brand-4) 0%,
+      var(--brand-6) 55%,
+      var(--brand-7) 100%
+    );
+  }
+
+  ::selection {
+    background: rgba(188, 80, 144, 0.35);
+    color: #ffffff;
+  }
+
+  body {
+    @apply overflow-x-hidden;
+    background: var(--brand-bg-gradient);
+    background-attachment: fixed;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    color: rgba(255, 255, 255, 0.88);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: rgba(255, 255, 255, 0.96);
+    font-family: var(--font-serif, 'Cormorant Garamond', serif);
+    letter-spacing: -0.02em;
+  }
+
+  p, li, blockquote {
+    color: rgba(226, 232, 240, 0.88);
+  }
+
+  /* Reset for icons to ensure they remain visible */
+  svg, .lucide {
+    -webkit-text-fill-color: currentColor !important;
+    color: inherit !important;
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+  }
+
+  a {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration-color: rgba(255, 166, 0, 0.35);
+    text-underline-offset: 3px;
+    transition: color 200ms ease, text-decoration-color 200ms ease;
+  }
+
+  a:hover {
+    color: rgba(255, 211, 128, 0.96);
+    text-decoration-color: rgba(255, 166, 0, 0.65);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid rgba(255, 166, 0, 0.6);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-3 text-white font-black rounded-xl transition-all duration-500 active:scale-95 border border-white/10;
+    /* Reset gradient for buttons to ensure visibility */
+    -webkit-text-fill-color: white !important;
+    color: white !important;
+    background: var(--brand-gradient) !important;
+    background-clip: border-box !important;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.08) saturate(1.1);
+  }
+  
+  .glass {
+    background: linear-gradient(135deg, rgba(0, 32, 46, 0.55) 0%, rgba(0, 63, 92, 0.22) 100%);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, rgba(0, 32, 46, 0.65) 0%, rgba(0, 63, 92, 0.25) 100%);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px 0 rgba(0, 0, 0, 0.5);
+    @apply rounded-3xl transition-all duration-700;
+  }
+
+  .glass-card:hover {
+    @apply border-[#bc5090]/40 shadow-[0_20px_50px_rgba(0,0,0,0.6)];
+    background: linear-gradient(135deg, rgba(0, 32, 46, 0.72) 0%, rgba(0, 63, 92, 0.28) 100%);
+  }
+
+  .text-gradient-light {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    background-clip: initial !important;
+    color: rgba(255, 255, 255, 0.96) !important;
+  }
+
+  .text-gradient-light:hover {
+    color: rgba(255, 211, 128, 0.96) !important;
+  } 
+
+  .text-gradient-warm {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    background-clip: initial !important;
+    color: rgba(255, 211, 128, 0.96) !important;
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.35)) !important; 
+  }
+
+  .text-gradient-warm:hover {
+    color: rgba(255, 166, 0, 0.96) !important;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/20 rounded-full hover:bg-white/30 transition-colors;
+}
+

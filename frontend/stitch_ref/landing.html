@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Epicurean Reserve | Artisanal Mastery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&amp;family=Manrope:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ece0da",
+                    "surface": "#131410",
+                    "tertiary": "#cfc4be",
+                    "secondary-container": "#604403",
+                    "primary-fixed": "#e2e2e8",
+                    "outline": "#909095",
+                    "on-surface": "#e5e2db",
+                    "inverse-primary": "#5d5e63",
+                    "on-primary": "#2f3035",
+                    "error-container": "#93000a",
+                    "on-primary-fixed": "#1a1c20",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "surface-variant": "#353530",
+                    "surface-container-low": "#1c1c18",
+                    "primary-fixed-dim": "#c6c6cc",
+                    "on-tertiary-fixed": "#201a17",
+                    "primary": "#c6c6cc",
+                    "surface-container-highest": "#353530",
+                    "secondary": "#e9c176",
+                    "secondary-fixed-dim": "#e9c176",
+                    "on-primary-container": "#797a7f",
+                    "outline-variant": "#45474b",
+                    "tertiary-fixed-dim": "#cfc4be",
+                    "on-error-container": "#ffdad6",
+                    "primary-container": "#0a0c10",
+                    "on-secondary-fixed": "#261900",
+                    "error": "#ffb4ab",
+                    "on-surface-variant": "#c6c6cb",
+                    "on-tertiary-fixed-variant": "#4d4541",
+                    "tertiary-container": "#100b08",
+                    "surface-bright": "#3a3935",
+                    "on-tertiary": "#362f2b",
+                    "surface-dim": "#131410",
+                    "surface-tint": "#c6c6cc",
+                    "background": "#131410",
+                    "inverse-on-surface": "#31312c",
+                    "on-error": "#690005",
+                    "on-tertiary-container": "#817873",
+                    "on-secondary-container": "#dab36a",
+                    "surface-container-lowest": "#0e0e0b",
+                    "on-primary-fixed-variant": "#45474b",
+                    "on-background": "#e5e2db",
+                    "inverse-surface": "#e5e2db",
+                    "surface-container": "#20201c",
+                    "on-secondary": "#412d00",
+                    "surface-container-high": "#2a2a26",
+                    "secondary-fixed": "#ffdea5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap": "120px",
+                    "gutter": "32px",
+                    "base": "8px",
+                    "margin-desktop": "80px",
+                    "container-max": "1280px",
+                    "margin-mobile": "24px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Manrope"],
+                    "headline-lg": ["Noto Serif"],
+                    "body-lg": ["Manrope"],
+                    "body-md": ["Manrope"],
+                    "headline-xl": ["Noto Serif"],
+                    "headline-md": ["Noto Serif"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.2em", "fontWeight": "700"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.7", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "headline-xl": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "0em", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(233, 193, 118, 0.1);
+        }
+        body {
+            background-color: #0A0C10;
+            color: #e5e2db;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-body-md selection:bg-secondary/30 selection:text-secondary">
+<!-- TopAppBar Navigation -->
+<nav aria-label="Main Navigation" class="fixed top-0 w-full z-50 border-b border-neutral-800/40 bg-neutral-950/80 backdrop-blur-xl flex justify-between items-center px-12 h-24 max-w-[1920px] mx-auto shadow-2xl shadow-black/50">
+<div class="text-2xl font-serif tracking-[0.2em] text-amber-500 dark:text-amber-500">
+            Epicurean Reserve
+        </div>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-serif tracking-wide text-sm uppercase text-amber-400 border-b border-amber-400/50 pb-1 ease-in-out cursor-pointer" href="#">The Experience</a>
+<a class="font-serif tracking-wide text-sm uppercase text-neutral-400 hover:text-neutral-200 transition-colors duration-500 ease-in-out cursor-pointer" href="#">Chef Roster</a>
+<a class="font-serif tracking-wide text-sm uppercase text-neutral-400 hover:text-neutral-200 transition-colors duration-500 ease-in-out cursor-pointer" href="#">Private Cellar</a>
+<a class="font-serif tracking-wide text-sm uppercase text-neutral-400 hover:text-neutral-200 transition-colors duration-500 ease-in-out cursor-pointer" href="#">Concierge</a>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-amber-500 cursor-pointer hover:text-amber-200 transition-all duration-300">search</span>
+<button class="bg-secondary text-on-secondary px-8 py-3 font-label-caps text-label-caps tracking-widest hover:bg-secondary-fixed-dim transition-all duration-300 uppercase">
+                Inquire
+            </button>
+</div>
+</nav>
+<main>
+<!-- Full-bleed Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-surface z-10"></div>
+<div class="w-full h-full parallax-bg" data-alt="Dark dramatic close-up of a Michelin-starred chef plating a delicate dish with tweezers under focused warm spotlight in a professional kitchen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9pBrQ_Av7ly2msyAkPXmcR1cbZRAUxOIOHcEXJ4Tam_d3bzBLfvKzk1JoD0tD0tFYpm_a7T7S0LJhgrGtikrnkMYaNsSlWKueHy1hTNpsNqCOcatVOYC-_scB5ZNo-9gmbTaeZQKTlz0qmtVDQLneKRbWXtLIoPxCXj_f8r-4lpCkXnF9W8FUE3Ghr1zEuTP5op8h3nqSsFVa0P0qujV3HAH2ZluJz3iPtM2-RyzjbnRy_OhnG2G3Mt2e9LhavxMhMngwOVYxK34')"></div>
+</div>
+<div class="relative z-20 text-center max-w-4xl px-6">
+<p class="font-label-caps text-label-caps text-secondary mb-6 tracking-[0.4em] uppercase">Private Culinary Architecture</p>
+<h1 class="font-headline-xl text-headline-xl text-white mb-8 leading-tight">
+                    Artisanal Mastery in <br/> <span class="italic text-secondary">The Privacy of Home</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12 opacity-80">
+                    Experience the zenith of fine dining. We bring elite Michelin-level chefs and world-class concierges to your private residence for an unparalleled sensory journey.
+                </p>
+<div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+<button class="px-10 py-5 bg-secondary text-on-secondary font-label-caps text-label-caps tracking-widest hover:scale-105 transition-transform duration-500">
+                        BOOK A PRIVATE ENGAGEMENT
+                    </button>
+<button class="px-10 py-5 border border-secondary text-secondary font-label-caps text-label-caps tracking-widest hover:bg-secondary/10 transition-all duration-500">
+                        EXPLORE THE ROSTER
+                    </button>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-secondary text-3xl">expand_more</span>
+</div>
+</section>
+<!-- Features Section: Glassmorphism Bento Grid -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto">
+<div class="text-center mb-24">
+<span class="font-label-caps text-label-caps text-secondary uppercase">The Pillars of Reserve</span>
+<h2 class="font-headline-lg text-headline-lg mt-4">Uncompromising Excellence</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Card 1 -->
+<div class="md:col-span-7 glass-card p-12 group hover:border-secondary/40 transition-all duration-700">
+<div class="mb-8">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">restaurant_menu</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Bespoke Gastronomy</h3>
+<p class="font-body-md text-on-surface-variant opacity-70 leading-relaxed">
+                        Every menu is a collaborative masterpiece, tailored specifically to your palate, dietary nuances, and the occasion's emotional resonance.
+                    </p>
+</div>
+<!-- Card 2 -->
+<div class="md:col-span-5 glass-card p-12 group hover:border-secondary/40 transition-all duration-700">
+<div class="mb-8">
+<span class="material-symbols-outlined text-secondary text-4xl">wine_bar</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Sommelier Selection</h3>
+<p class="font-body-md text-on-surface-variant opacity-70 leading-relaxed">
+                        Access rare vintages from our global cellar, expertly paired to elevate each course into a complex dialogue of flavors.
+                    </p>
+</div>
+<!-- Card 3 -->
+<div class="md:col-span-5 glass-card p-12 group hover:border-secondary/40 transition-all duration-700">
+<div class="mb-8">
+<span class="material-symbols-outlined text-secondary text-4xl">concierge</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Elite Stewardship</h3>
+<p class="font-body-md text-on-surface-variant opacity-70 leading-relaxed">
+                        Our concierges manage every logistical detail, from table landscape design to specialized equipment transport.
+                    </p>
+</div>
+<!-- Card 4 -->
+<div class="md:col-span-7 glass-card p-12 group hover:border-secondary/40 transition-all duration-700">
+<div class="mb-8">
+<span class="material-symbols-outlined text-secondary text-4xl" style="font-variation-settings: 'FILL' 1;">award_star</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-4 group-hover:text-secondary transition-colors">Michelin Lineage</h3>
+<p class="font-body-md text-on-surface-variant opacity-70 leading-relaxed">
+                        Our roster exclusively features chefs from the world's most acclaimed kitchens, ensuring artisanal precision in every bite.
+                    </p>
+</div>
+</div>
+</section>
+<!-- About Section: Split Layout -->
+<section class="bg-surface-container-low py-section-gap">
+<div class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="order-2 lg:order-1">
+<div class="relative group">
+<div class="absolute -inset-4 border border-secondary/20 translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-700"></div>
+<img alt="Professional Chef" class="relative z-10 w-full h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-1000" data-alt="Intense close-up of a professional chef in a black uniform focusing on a dish, dramatic lighting, luxury kitchen background, moody atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP6_Ik47iEChQmN_1qtjhRYB6ABRuUMx5XZ3zb2Fg2ljHJDv6T1FIjmtmm2gAPCc0i2Y1zUIS3NZvcShbr_7Q8OZIQ_WZIOzdObW8kmt3IaLpkT4qkLeu5dbB-hoXnivVVR0xh0n__bkFZmvOTN-h-sY70O9XkM7KEo0jcJOaGoRGMHJqVmzK0QhgcGBCRuBVqXD4ohEQiHhvtimChcXd_LEo-aO49MoR6Oz0hk51OBkHgb7F4HwRWQHO7V56cl1v45Jkb1lp1Pi0"/>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<span class="font-label-caps text-label-caps text-secondary uppercase">The Philosophy</span>
+<h2 class="font-headline-lg text-headline-lg mt-6 mb-8 leading-tight">Beyond Dining, <br/>A Quiet Luxury</h2>
+<div class="space-y-6">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                            At Epicurean Reserve, we believe that the most profound dining experiences happen in the intimate spaces where life unfolds. We remove the performance of the restaurant to focus on the purity of the craft.
+                        </p>
+<p class="font-body-md text-on-surface-variant opacity-80 leading-relaxed">
+                            Our service is invisible yet omnipresent. We transform your dining room into a sanctum of culinary exploration, where architectural precision meets artisanal soul.
+                        </p>
+</div>
+<div class="mt-12 pt-12 border-t border-secondary/10 flex items-center gap-6">
+<div class="h-16 w-16 rounded-full overflow-hidden border border-secondary/30">
+<img alt="Founder" data-alt="Portrait of a refined executive in a dark tailored suit, soft lighting, professional and trustworthy expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_Z_aaEPMbshcWGFtv8BZm-lm_s6IbR49fGZz7B9Gb6ibxueP7n8y7cfmItWqHmDab5kz92-kcMapbmNxp7hTFhEaQjiWIsPyQ9Z3c2Ncy48Yg8XCrCwa2DV1NuoyWeLxr3iNFGzYMYVf50aAl_9FXjWbPhL6A4kCNE89NOykSysM5RSnz2y2AmYeMzBMf9cRSGDOPUuctnESLV4D9tyBoWtqDpBtl3WMcOykuuReeA3ihULgRtRcqKWAj4ZZv8Tf3tPI2j--RVbg"/>
+</div>
+<div>
+<p class="font-serif italic text-white text-xl">Julian Vane</p>
+<p class="font-label-caps text-xs text-secondary tracking-widest uppercase">Founding Maître d'</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Parallax Quote Section -->
+<section class="relative h-[614px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0 w-full h-full parallax-bg opacity-30" data-alt="Abstract atmospheric background with dark wine swirls and golden light flares, very moody and textured" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBRJVKlmHZiamhOB7hXYYjLSLgJqGXQznarotE7RHO6TY03D8O5m3IgihkJ_9c9kKt59ITbTp7D4C-uSPzR7KUSZq_tXwLmv_NVu8jB4iIdIwiLUKMX1eWs9cvNVryGWLRqEO4Ego-muxHmOJ5N4Yv1j6LTBG98oVxDhlOhvx3Gh3u3mpj3MbFA16zSWjQQAH96G8bV2IhpDbLOK0xpuO5MnhlcRYMRO1b2yt63ZlgTm0cvzcCB-MbxjNOipb8bL_lG9MQJJhHE61s')"></div>
+<div class="relative z-10 text-center max-w-4xl px-6">
+<blockquote class="font-headline-lg text-headline-lg italic text-secondary-fixed leading-tight mb-8">
+                    "True luxury is not found in the noise of a crowd, but in the silence of perfection."
+                </blockquote>
+<cite class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">— Epicurean Reserve Manifesto</cite>
+</div>
+</section>
+<!-- Signature Experience Horizontal Scroll Placeholder -->
+<section class="py-section-gap overflow-hidden bg-surface-container-highest">
+<div class="px-margin-desktop mb-16 flex justify-between items-end">
+<div>
+<span class="font-label-caps text-label-caps text-secondary uppercase">Current Curations</span>
+<h2 class="font-headline-lg text-headline-lg mt-4">Seasonal Showcases</h2>
+</div>
+<button class="font-label-caps text-label-caps text-secondary hover:text-white transition-colors flex items-center gap-2 group">
+                    VIEW ALL CURATIONS <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_right_alt</span>
+</button>
+</div>
+<div class="flex gap-gutter px-margin-desktop overflow-x-auto no-scrollbar pb-12">
+<!-- Item 1 -->
+<div class="flex-shrink-0 w-[450px] group cursor-pointer">
+<div class="overflow-hidden mb-6 aspect-[4/5]">
+<img alt="Dessert" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="Artistic avant-garde chocolate dessert with gold leaf and edible flowers, dark moody plate, macro photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxvJdz2m0poc2Cjx10cgXjOO5Zu6AXE3umw6ClDX_PikAAJDNOxuqfgIR0hAAIpM2tIIFIjIAgUIdOnDv-ALLFBZmoYMPGLBT33R6NgQz7mYlqG8qJ6PDAVe1q_TPTH96ijaWcb2skUOBDWdEAkoWVy_mhlB0D5AuHN3bE8EsiZWv0UryCjlGBsCkdYMtgAEwJDaFdXJj3f-6ln3F8uYf4esijYhaM8kJRKuUmW9hbS-YRATk26ZQphr81yABU8FZ35ThhDPyU2ME"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-2xl mb-2">The Autumn Equinox</h4>
+<p class="font-body-md text-on-surface-variant opacity-60">7-Course Foraging Journey</p>
+</div>
+<span class="font-body-md text-secondary">$550 / person</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex-shrink-0 w-[450px] group cursor-pointer">
+<div class="overflow-hidden mb-6 aspect-[4/5]">
+<img alt="Main Course" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="Perfectly cooked wagyu beef steak with red wine reduction and truffles, elegant plating, rich warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2vUCd73KmcZBX9z3Ke9PI6eeVF96Ryo63DvF-PMgOOZFcr6GdrjsB4N6N5LmWOs-YFvEh__OkTzVx-SIaJEvXiPe5ZSSxDtj_118cWsWiZ7JOw0WYvmQ8zA83dEZYQ6A4-dnrZG8OUZ6ZnnvQVgv4KekWZNmvGfYaSmSufh3yGIqgOPdr1NaXwr6-ru7BR_CFnZWj3ZMQcu2-UulIBleHxy4eCc8ctQ5vbU0ZfIADa9021_NOa80KrtqedyPEqYlDs6gEKIXrzV8"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-2xl mb-2">The Heritage Flight</h4>
+<p class="font-body-md text-on-surface-variant opacity-60">Ancestral Mediterranean Techniques</p>
+</div>
+<span class="font-body-md text-secondary">$420 / person</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex-shrink-0 w-[450px] group cursor-pointer">
+<div class="overflow-hidden mb-6 aspect-[4/5]">
+<img alt="Seafood" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" data-alt="Fresh oyster bar with lemon and champagne on a bed of ice, high-end luxurious presentation, bright yet cool lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrPc5pVslIXBTDIrH8vE7QFfro9fR8-1zzIrKcGZxByjhP0L3P1uIJKPLUh8Bip8zSXnl4gIyQhaiQ18XW-8ylC3wJ2th-HPmExmkTgpcvg0tCbEKfTM62pwb6yBx0lR_hjciGqQOqTk1TJIh4_NNAjjbmifsN2rg_UxFtrs4eWCaXP2_3Tmrjg0x5xmESWp3bqqKcWV31Vlh8GKce666ovH98vXFdd8I3Xe-i55UhTEkrB0SyqIu9b-GgXiGY4LGSCro8gF-1oy0"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-headline-md text-2xl mb-2">Oceanic Poetics</h4>
+<p class="font-body-md text-on-surface-variant opacity-60">Hyper-Local Coastal Tributes</p>
+</div>
+<span class="font-body-md text-secondary">$480 / person</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-section-gap text-center max-w-2xl mx-auto px-6">
+<span class="font-label-caps text-label-caps text-secondary uppercase mb-8 block">Your Journey Awaits</span>
+<h2 class="font-headline-xl text-headline-lg md:text-headline-xl mb-12">Claim Your Seat at the Table</h2>
+<button class="w-full md:w-auto px-16 py-6 bg-secondary text-on-secondary font-label-caps text-label-caps tracking-[0.3em] hover:bg-secondary-fixed transition-colors duration-500 uppercase">
+                Initialize Inquiry
+            </button>
+<p class="mt-8 font-body-md text-on-surface-variant opacity-50">
+                Current waitlist for weekend engagements: 3-4 weeks.
+            </p>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-neutral-800/50 bg-neutral-950 flex flex-col items-center justify-center py-20 gap-8">
+<div class="text-amber-500 font-serif italic text-3xl tracking-widest">
+            Epicurean Reserve
+        </div>
+<div class="flex flex-wrap justify-center gap-10">
+<a class="font-serif text-xs tracking-widest uppercase text-neutral-600 hover:text-amber-400 transition-colors duration-500" href="#">Terms of Service</a>
+<a class="font-serif text-xs tracking-widest uppercase text-neutral-600 hover:text-amber-400 transition-colors duration-500" href="#">Privacy Policy</a>
+<a class="font-serif text-xs tracking-widest uppercase text-neutral-600 hover:text-amber-400 transition-colors duration-500" href="#">Global Concierge</a>
+<a class="font-serif text-xs tracking-widest uppercase text-neutral-600 hover:text-amber-400 transition-colors duration-500" href="#">Press Inquiries</a>
+</div>
+<div class="flex gap-6 mt-4">
+<span class="material-symbols-outlined text-neutral-600 hover:text-secondary cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-neutral-600 hover:text-secondary cursor-pointer transition-colors">brand_awareness</span>
+<span class="material-symbols-outlined text-neutral-600 hover:text-secondary cursor-pointer transition-colors">mail</span>
+</div>
+<p class="font-serif text-[10px] tracking-widest uppercase text-neutral-500 mt-10">
+            © 2024 Epicurean Reserve. Artisanal Mastery &amp; Architectural Precision.
+        </p>
+</footer>
+<!-- Side Navigation (Mobile/Menu Context) -->
+<div class="hidden fixed inset-0 z-[60] bg-neutral-950/95 backdrop-blur-2xl" id="mobileMenu">
+<div class="flex flex-col pt-32 h-full w-72 border-r border-neutral-800/30">
+<div class="px-8 mb-12">
+<h4 class="font-serif text-amber-500 text-xl">Member Lounge</h4>
+<p class="font-label-caps text-[10px] text-neutral-500 tracking-widest">Elite Tier</p>
+</div>
+<a class="text-amber-400 bg-neutral-900/50 border-r-2 border-amber-500 py-4 px-8 font-serif flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">calendar_today</span> My Bookings
+            </a>
+<a class="text-neutral-500 py-4 px-8 hover:bg-neutral-900/30 hover:pl-10 transition-all duration-300 font-serif flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">history_edu</span> Tasting History
+            </a>
+<a class="text-neutral-500 py-4 px-8 hover:bg-neutral-900/30 hover:pl-10 transition-all duration-300 font-serif flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">award_star</span> Chef Favorites
+            </a>
+<a class="text-neutral-500 py-4 px-8 hover:bg-neutral-900/30 hover:pl-10 transition-all duration-300 font-serif flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">wine_bar</span> Wine Cellar
+            </a>
+<a class="text-neutral-500 py-4 px-8 hover:bg-neutral-900/30 hover:pl-10 transition-all duration-300 font-serif flex items-center gap-4" href="#">
+<span class="material-symbols-outlined">person</span> Profile Settings
+            </a>
+</div>
+</div>
+</body></html>
