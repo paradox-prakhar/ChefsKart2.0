@@ -11,9 +11,19 @@ const listChefs = async (req, res) => {
     if (req.query.location) filter.location = new RegExp(req.query.location, 'i');
     if (req.query.cuisine) filter.cuisines = { $in: [new RegExp(req.query.cuisine, 'i')] };
 
+    // Pagination
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const skip = (page - 1) * limit;
+
+    const totalResults = await User.countDocuments(filter);
+    const totalPages = Math.ceil(totalResults / limit);
+
     const chefs = await User.find(filter)
       .select('-password -__v -role')
       .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
       .lean();
 
     const payload = chefs.map((chef) => ({
@@ -21,7 +31,16 @@ const listChefs = async (req, res) => {
       ...chef
     }));
 
-    res.json(payload);
+    res.json({
+      success: true,
+      data: payload,
+      pagination: {
+        page,
+        limit,
+        totalPages,
+        totalResults
+      }
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }

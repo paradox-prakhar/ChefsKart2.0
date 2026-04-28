@@ -112,7 +112,14 @@ const UserSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   }
+}, {
+  timestamps: true
 });
+
+// Indexes for performance
+UserSchema.index({ role: 1 });
+UserSchema.index({ location: 'text', specialty: 'text', cuisines: 'text' });
+UserSchema.index({ email: 1 }, { unique: true });
 
 // Encrypt password using bcrypt
 UserSchema.pre('save', async function(next) {

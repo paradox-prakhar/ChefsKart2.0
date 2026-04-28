@@ -50,9 +50,9 @@ const Cards = () => {
   const [chefs, setChefs] = useState([]);
 
   useEffect(() => {
-    api.get('/api/chefs').then(res => {
-      // Show up to 4 chefs on the home page
-      const fetchedChefs = Array.isArray(res.data) ? res.data.slice(0, 4) : [];
+    api.get('/api/chefs?limit=4').then(res => {
+      // The API now returns { success: true, data: [...], pagination: {...} }
+      const fetchedChefs = res.data.success ? res.data.data : [];
       setChefs(fetchedChefs.map(c => ({
         ...c,
         rating: c.rating || 'New',
